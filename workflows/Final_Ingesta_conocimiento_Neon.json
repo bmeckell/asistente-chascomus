@@ -1,0 +1,135 @@
+{
+  "name": "Final — Ingesta de conocimiento — Neon",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1446a141-76be-4737-8b45-8c29275f1330",
+      "name": "\tInicio manual · Cargar conocimiento"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7ad998a9-82ed-4f0a-b3b5-4e9b8e525b81",
+              "name": "contenido",
+              "value": "BASE DE CONOCIMIENTO — CASA EN CHASCOMÚS Versión 1. Información aprobada para el prototipo educativo.  PROPIEDAD Y CAPACIDAD Casa de campo del año 1904 ubicada en Chascomús, Argentina. Capacidad máxima: 18 huéspedes. Cuenta con 6 dormitorios, 17 camas y 3 baños. El predio tiene 7 hectáreas con arboledas para caminar y disfrutar de la naturaleza.  UBICACIÓN Y ACCESO Está aproximadamente a 5 minutos del centro y a 10 minutos de la laguna de Chascomús. El acceso es por asfalto más una cuadra de tierra. Hay supermercados Día e Híper cercanos.  INSTALACIONES Y SERVICIOS Cuenta con pileta, dos parrillas, un horno de barro y conexión wifi. Incluye sábanas y toallas para los 18 huéspedes.  HORARIOS El ingreso es a partir de las 10:00. La salida habitual es a las 16:00. La extensión de la salida hasta las 18:00 requiere autorización previa de la propietaria y no está garantizada.  MASCOTAS Se admiten mascotas con autorización previa de la propietaria. La cantidad y las condiciones particulares deben consultarse.  EVENTOS Y VISITAS Los eventos están prohibidos. Las visitas requieren autorización previa de la propietaria.  INFORMACIÓN QUE REQUIERE VERIFICACIÓN Esta base no contiene disponibilidad, tarifas ni condiciones de pago o reserva. Estos datos deben consultarse con la propietaria. Las excepciones y autorizaciones particulares no deben darse por confirmadas.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "7a9a86a2-9b5e-47bf-86d4-078215c5eec7",
+      "name": "Documento · Información de la casa"
+    },
+    {
+      "parameters": {
+        "model": "embeddinggemma:300m"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "typeVersion": 1,
+      "position": [
+        432,
+        224
+      ],
+      "id": "86ab5c2d-947b-4466-b9b7-61f8fae1bb22",
+      "name": "Embeddings · EmbeddingGemma 300M"
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.contenido }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        656,
+        224
+      ],
+      "id": "89bd920c-b1dc-43aa-8779-b8c2d045813d",
+      "name": "Cargador · Leer y dividir documento"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": "conocimiento_chascomus",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.4,
+      "position": [
+        432,
+        0
+      ],
+      "id": "386bc2c4-0a6c-4a1e-9139-fba4c777c1cb",
+      "name": "Guardar conocimiento · Neon"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "\tInicio manual · Cargar conocimiento": {
+      "main": [
+        [
+          {
+            "node": "Documento · Información de la casa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Documento · Información de la casa": {
+      "main": [
+        [
+          {
+            "node": "Guardar conocimiento · Neon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings · EmbeddingGemma 300M": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Guardar conocimiento · Neon",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cargador · Leer y dividir documento": {
+      "ai_document": [
+        [
+          {
+            "node": "Guardar conocimiento · Neon",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": []
+}

@@ -1,0 +1,24 @@
+=CONTEXTO DOCUMENTAL RECUPERADO EN ESTA EJECUCIÓN:
+<documentos>
+{{ $json.contexto }}
+</documentos>
+
+CONSULTA ACTUAL DEL INTERESADO:
+{{ $('Datos de consulta').first().json.consulta }}
+
+Respondé únicamente a la consulta actual siguiendo el System Message.
+Las respuestas del historial pueden tener un formato anterior: no copies su estructura.
+
+Tu respuesta debe comenzar con una de estas tres líneas, según corresponda:
+DECISION: RESPONDER
+DECISION: PEDIR_ACLARACION
+DECISION: REQUIERE_PROPIETARIA
+
+Después de la línea elegida, incluí:
+BORRADOR:
+Respuesta dirigida al consultante.
+
+OBSERVACIONES PARA REVISIÓN:
+Observaciones correspondientes a la decisión.
+
+No omitas la línea DECISION.
